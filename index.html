@@ -2,181 +2,375 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Portfolio</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Emina Bahadir</title>
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #f8f7f4;
-      color: #222;
-      padding: 35px 7%;
-    }
+<style>
+* { box-sizing: border-box; }
 
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 25px;
-      border-bottom: 1px solid #ddd;
-    }
+:root {
+  --pink: #f8dfe5;
+  --ink: #191719;
+}
 
-    nav a {
-      color: #222;
-      text-decoration: none;
-      margin-left: 20px;
-      font-size: 13px;
-    }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
 
-    .hero {
-      padding: 110px 0 90px;
-    }
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 5vw;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
 
-    .eyebrow {
-      font-size: 12px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #777;
-    }
+nav a {
+  color: inherit;
+  text-decoration: none;
+  margin-left: 25px;
+}
 
-    h1 {
-      font-size: clamp(48px, 9vw, 105px);
-      line-height: 0.98;
-      letter-spacing: -5px;
-      font-weight: 500;
-      margin: 25px 0;
-    }
+.hero {
+  min-height: 82vh;
+  margin: 0 18px;
+  border-radius: 4px;
+  background:
+    radial-gradient(ellipse at 50% 48%, #fff0f3 0%, transparent 55%),
+    linear-gradient(135deg, #f9e9ec, #f3d5dd);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
-    .intro {
-      max-width: 480px;
-      font-size: 17px;
-      line-height: 1.7;
-      color: #666;
-    }
+.hero-copy {
+  position: absolute;
+  left: 6%;
+  top: 12%;
+  z-index: 2;
+}
 
-    section {
-      padding: 65px 0;
-      border-top: 1px solid #ddd;
-    }
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
 
-    .section-heading {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 35px;
-    }
+h1 {
+  font-size: clamp(48px, 8vw, 112px);
+  line-height: .9;
+  letter-spacing: -7px;
+  font-weight: 500;
+  margin: 24px 0;
+}
 
-    h2 {
-      font-size: 30px;
-      font-weight: 500;
-    }
+.hero-copy p {
+  font-size: 13px;
+  line-height: 1.7;
+  max-width: 240px;
+}
 
-    .project {
-      background: #e9e6df;
-      min-height: 350px;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      padding: 30px;
-    }
+.object-area {
+  position: absolute;
+  width: min(430px, 75vw);
+  height: min(500px, 70vh);
+  left: 55%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  perspective: 1000px;
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  touch-action: none;
+}
 
-    .project p {
-      color: #777;
-      margin-top: 12px;
-    }
+.object-area:active { cursor: grabbing; }
 
-    .project-info {
-      padding: 20px 0;
-    }
+.lollipop {
+  position: relative;
+  width: 280px;
+  height: 390px;
+  transform-style: preserve-3d;
+  animation: float 4s ease-in-out infinite;
+  will-change: transform;
+}
 
-    .project-info h3 {
-      font-size: 20px;
-      font-weight: 500;
-      margin-bottom: 8px;
-    }
+.stick {
+  position: absolute;
+  width: 17px;
+  height: 205px;
+  left: 132px;
+  top: 185px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #d8d5d5, #fff 35%, #f7f4f4 70%, #d9d5d5);
+  box-shadow: 5px 8px 15px #a96c7b30;
+  transform: translateZ(-8px);
+}
 
-    .project-info p {
-      color: #777;
-      font-size: 14px;
-    }
+.heart {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  top: 50px;
+  left: 55px;
+  transform: rotate(-45deg);
+  border-radius: 18px 0 18px 0;
+  background:
+    radial-gradient(ellipse at 32% 20%, #ffb1bd 0%, transparent 27%),
+    radial-gradient(ellipse at 70% 75%, #8d001e 0%, transparent 48%),
+    linear-gradient(135deg, #ff526a, #e90035 55%, #a9002a);
+  box-shadow:
+    inset 8px 8px 14px #ffffff80,
+    inset -10px -12px 20px #79001f80,
+    0 20px 35px #a9003540;
+  transform-style: preserve-3d;
+}
 
-    footer {
-      border-top: 1px solid #ddd;
-      padding: 30px 0;
-      color: #777;
-      font-size: 13px;
-    }
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: inherit;
+}
 
-    @media (max-width: 600px) {
-      body { padding: 25px 6%; }
-      h1 { letter-spacing: -3px; }
-      .hero { padding: 80px 0; }
-      nav a { margin-left: 10px; }
-    }
-  </style>
+.heart::before { top: -85px; left: 0; }
+.heart::after { left: 85px; top: 0; }
+
+.heart-shine {
+  position: absolute;
+  z-index: 3;
+  width: 54px;
+  height: 22px;
+  top: 70px;
+  left: 73px;
+  border-radius: 50%;
+  background: #ffffffa8;
+  filter: blur(7px);
+  transform: rotate(-45deg);
+}
+
+.wrapper {
+  position: absolute;
+  width: 265px;
+  height: 270px;
+  top: 20px;
+  left: 8px;
+  border: 1.5px solid #ffffffb8;
+  border-radius: 48% 45% 50% 42%;
+  background: linear-gradient(130deg,
+    #ffffff35, #ffffff05 35%,
+    #ffffff50 65%, #ffffff12);
+  box-shadow:
+    inset 8px 5px 14px #ffffff80,
+    0 8px 22px #b96b7a15;
+  transform: translateZ(22px) rotate(5deg);
+  pointer-events: none;
+}
+
+.wrapper::before,
+.wrapper::after {
+  content: "";
+  position: absolute;
+  width: 40px;
+  height: 280px;
+  top: -5px;
+  border-left: 2px solid #ffffffa0;
+  border-right: 1px solid #ffffff70;
+  transform: rotate(8deg);
+}
+
+.wrapper::before { left: 5px; }
+.wrapper::after { right: 5px; transform: rotate(-8deg); }
+
+.wrapper-glint {
+  position: absolute;
+  width: 110px;
+  height: 240px;
+  top: 8px;
+  left: 28px;
+  border-radius: 50%;
+  border-left: 3px solid #ffffffb0;
+  transform: rotate(20deg);
+}
+
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -16px; }
+}
+
+.hint {
+  position: absolute;
+  bottom: 28px;
+  right: 30px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.details {
+  padding: 100px 7vw;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.details h2 {
+  font-size: 42px;
+  font-weight: 400;
+  letter-spacing: -2px;
+}
+
+.details p {
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 360px;
+}
+
+footer {
+  padding: 25px 5vw;
+  border-top: 1px solid #eee;
+  font-size: 10px;
+  letter-spacing: 2px;
+  display: flex;
+  justify-content: space-between;
+}
+
+@media (max-width: 650px) {
+  .hero { min-height: 760px; }
+  .hero-copy { top: 8%; left: 7%; }
+  h1 { letter-spacing: -4px; }
+  .object-area { left: 50%; top: 62%; }
+  .details { grid-template-columns: 1fr; padding: 65px 7vw; }
+  nav { padding: 22px 5vw; }
+  nav a { margin-left: 10px; }
+}
+</style>
 </head>
 
 <body>
+<nav>
+  <span>EMINA BAHADIR — PORTFOLIO</span>
+  <div>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="mailto:hello@example.com">Contact</a>
+  </div>
+</nav>
 
-  <nav>
-    <strong>PORTFOLIO.</strong>
-    <div>
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </nav>
-
-  <main>
-    <div class="hero">
-      <p class="eyebrow">Creative portfolio · 2026</p>
-      <h1>Ideas into<br>experiences.</h1>
-      <p class="intro">
-        Exploring the intersection of creativity, design,
-        technology and digital learning.
-      </p>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">Creative portfolio · 2026</div>
+      <h1>Ideas<br>in motion.</h1>
+      <p>A collection of experiments, digital experiences and things made with curiosity.</p>
     </div>
 
-    <section id="work">
-      <div class="section-heading">
-        <h2>Selected work</h2>
-        <span>01 — 2026</span>
-      </div>
-
-      <div class="project">
-        <div>
-          <h2>3D Project Showcase</h2>
-          <p>Your interactive 3D project will live here.</p>
+    <div class="object-area" id="objectArea">
+      <div class="lollipop" id="lollipop">
+        <div class="stick"></div>
+        <div class="heart">
+          <div class="heart-shine"></div>
+        </div>
+        <div class="wrapper">
+          <div class="wrapper-glint"></div>
         </div>
       </div>
+    </div>
 
-      <div class="project-info">
-        <h3>01 / Spatial Design</h3>
-        <p>3D environment · Interior exploration</p>
-      </div>
-    </section>
+    <div class="hint">Drag to play ↗</div>
+  </section>
 
-    <section id="about">
-      <h2>About</h2>
-      <p class="intro">
-        A space for creative experiments, digital projects,
-        educational resources and new ideas.
-      </p>
-    </section>
+  <section class="details" id="about">
+    <div>
+      <div class="eyebrow">01 — About</div>
+      <h2>Curiosity<br>made visible.</h2>
+    </div>
+    <div>
+      <p>Exploring the intersection of design, technology and interactive experiences. This is a space for ideas to take shape.</p>
+    </div>
+  </section>
 
-    <section id="contact">
-      <h2>Let's connect.</h2>
-      <p class="intro">More projects and collaborations coming soon.</p>
-    </section>
-  </main>
+  <section class="details" id="work">
+    <div>
+      <div class="eyebrow">02 — Selected work</div>
+      <h2>Objects.<br>Spaces.<br>Experiences.</h2>
+    </div>
+    <div>
+      <p>Projects and experiments coming soon.</p>
+    </div>
+  </section>
+</main>
 
-  <footer>© 2026 · Personal creative portfolio</footer>
+<footer>
+  <span>EMINA BAHADIR</span>
+  <span>INDEPENDENTLY MADE · 2026</span>
+</footer>
 
+<script>
+const area = document.getElementById("objectArea");
+const object = document.getElementById("lollipop");
+
+let dragging = false;
+let startX = 0;
+let startY = 0;
+let rotationX = 0;
+let rotationY = 0;
+let currentX = 0;
+let currentY = 0;
+
+area.addEventListener("pointerdown", (event) => {
+  dragging = true;
+  startX = event.clientX;
+  startY = event.clientY;
+  area.setPointerCapture(event.pointerId);
+  object.style.animation = "none";
+});
+
+area.addEventListener("pointermove", (event) => {
+  if (!dragging) return;
+
+  const dx = event.clientX - startX;
+  const dy = event.clientY - startY;
+
+  rotationY += dx * 0.7;
+  rotationX -= dy * 0.7;
+
+  startX = event.clientX;
+  startY = event.clientY;
+
+  object.style.transform =
+    `rotateX(${rotationX}deg) rotateY(${rotationY}deg)`;
+});
+
+function stopDragging() {
+  dragging = false;
+}
+
+area.addEventListener("pointerup", stopDragging);
+area.addEventListener("pointercancel", stopDragging);
+
+area.addEventListener("pointermove", (event) => {
+  if (dragging) return;
+
+  const rect = area.getBoundingClientRect();
+  const x = (event.clientX - rect.left) / rect.width - 0.5;
+  const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+  object.style.transform =
+    `rotateX(${-y * 22 + rotationX}deg) rotateY(${x * 25 + rotationY}deg)`;
+});
+</script>
 </body>
 </html>
-
