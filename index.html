@@ -1,1 +1,182 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f7f4;
+      color: #222;
+      padding: 35px 7%;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 25px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    nav a {
+      color: #222;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 13px;
+    }
+
+    .hero {
+      padding: 110px 0 90px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #777;
+    }
+
+    h1 {
+      font-size: clamp(48px, 9vw, 105px);
+      line-height: 0.98;
+      letter-spacing: -5px;
+      font-weight: 500;
+      margin: 25px 0;
+    }
+
+    .intro {
+      max-width: 480px;
+      font-size: 17px;
+      line-height: 1.7;
+      color: #666;
+    }
+
+    section {
+      padding: 65px 0;
+      border-top: 1px solid #ddd;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 35px;
+    }
+
+    h2 {
+      font-size: 30px;
+      font-weight: 500;
+    }
+
+    .project {
+      background: #e9e6df;
+      min-height: 350px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .project p {
+      color: #777;
+      margin-top: 12px;
+    }
+
+    .project-info {
+      padding: 20px 0;
+    }
+
+    .project-info h3 {
+      font-size: 20px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .project-info p {
+      color: #777;
+      font-size: 14px;
+    }
+
+    footer {
+      border-top: 1px solid #ddd;
+      padding: 30px 0;
+      color: #777;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 25px 6%; }
+      h1 { letter-spacing: -3px; }
+      .hero { padding: 80px 0; }
+      nav a { margin-left: 10px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <strong>PORTFOLIO.</strong>
+    <div>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <p class="eyebrow">Creative portfolio · 2026</p>
+      <h1>Ideas into<br>experiences.</h1>
+      <p class="intro">
+        Exploring the intersection of creativity, design,
+        technology and digital learning.
+      </p>
+    </div>
+
+    <section id="work">
+      <div class="section-heading">
+        <h2>Selected work</h2>
+        <span>01 — 2026</span>
+      </div>
+
+      <div class="project">
+        <div>
+          <h2>3D Project Showcase</h2>
+          <p>Your interactive 3D project will live here.</p>
+        </div>
+      </div>
+
+      <div class="project-info">
+        <h3>01 / Spatial Design</h3>
+        <p>3D environment · Interior exploration</p>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <p class="intro">
+        A space for creative experiments, digital projects,
+        educational resources and new ideas.
+      </p>
+    </section>
+
+    <section id="contact">
+      <h2>Let's connect.</h2>
+      <p class="intro">More projects and collaborations coming soon.</p>
+    </section>
+  </main>
+
+  <footer>© 2026 · Personal creative portfolio</footer>
+
+</body>
+</html>
+
