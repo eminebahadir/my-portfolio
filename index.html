@@ -1,826 +1,148 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Emine Bahadir — Portfolio</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Parisienne&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --blue: #FEEBE7;
-  --blue-dark: #701705;
-  --paper: #fff7f4;
-  --ink: #701705;
-  --white: #fff7f4;
-}
-
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  background: #FEEBE7;
-  color: var(--ink);
-  font-family: 'Cormorant Garamond', serif;
-  overflow-x: hidden;
-}
-
-button, a { font: inherit; }
-
-a { color: inherit; }
-
-.topline {
-  padding: 18px 4vw 10px;
-  display: flex;
-  justify-content: space-between;
-  color: var(--white);
-  font-size: 12px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.topline a {
-  text-decoration: none;
-  margin-left: 22px;
-}
-
-.page {
-  max-width: 1200px;
-  margin: auto;
-  padding: 0 4vw 70px;
-}
-
-.cover {
-  min-height: 370px;
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  margin: 10px 0 48px;
-  padding: 55px 30px;
-  color: #701705;
-  background:
-    linear-gradient(145deg, #fff8f5 0%, transparent 42%),
-    linear-gradient(35deg, transparent 49.5%, #e8bfb5 50%, #fff7f3 50.5%, transparent 51%),
-    linear-gradient(325deg, transparent 49.5%, #d9a99e 50%, #fff5f1 50.5%, transparent 51%),
-    linear-gradient(180deg, #fce1da 0%, #FEEBE7 48%, #f8d9d1 100%);
-  border: 1px solid #f1cfc6;
-  border-radius: 8px;
-  box-shadow: 0 22px 30px #70170530, inset 0 2px 5px #ffffffc9;
-  transform: rotate(-1deg);
-  transform-style: preserve-3d;
-  overflow: hidden;
-}
-
-.cover::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  inset: 0 0 auto;
-  height: 68%;
-  background: linear-gradient(155deg, #fff8f4 0%, #f6d4cb 52%, #e9bdb2 100%);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  filter: drop-shadow(0 8px 7px #70170535);
-  pointer-events: none;
-}
-
-.cover::after {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  inset: auto 0 0;
-  height: 57%;
-  background: linear-gradient(25deg, #e7b9af 0%, #fff2ed 48%, #f4d3ca 100%);
-  clip-path: polygon(0 100%, 50% 8%, 100% 100%);
-  filter: drop-shadow(0 -5px 5px #70170518);
-  pointer-events: none;
-}
-
-.cover-small {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  font-size: 11px;
-}
-
-.cover h1 {
-  position: relative;
-  z-index: 3;
-  font-family: 'Parisienne', cursive;
-  font-size: clamp(76px, 12vw, 138px);
-  font-weight: 400;
-  line-height: 1;
-  text-align: center;
-  margin: 38px 0 20px;
-  color: #d7d9dc;
-  background: linear-gradient(145deg, #ffffff 0%, #bfc3c9 22%, #f8f9fa 38%, #858b94 53%, #e8eaed 68%, #a3a8b0 84%, #ffffff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 2px 0 #ffffff) drop-shadow(0 5px 0 #8b9098) drop-shadow(0 9px 5px #4d30304d);
-  transform: translateZ(18px);
-}
-
-.cover-bottom {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-
-.paper {
-  background:
-    radial-gradient(ellipse at top left, #fffdf7, transparent 65%),
-    var(--paper);
-  box-shadow: 0 12px 20px #70170520;
-  position: relative;
-}
-
-.about-sheet {
-  min-height: 370px;
-  display: grid;
-  grid-template-columns: 1.2fr .8fr;
-  gap: 25px;
-  padding: 45px 6%;
-  transform: rotate(.7deg);
-  margin: 0 7% 65px;
-}
-
-.about-copy {
-  text-align: center;
-  align-self: center;
-}
-
-.script {
-  font-family: 'Parisienne', cursive;
-  color: #701705;
-  font-size: clamp(48px, 7vw, 75px);
-  margin: 0 0 12px;
-}
-
-.about-copy p {
-  max-width: 460px;
-  margin: auto;
-  font-size: 18px;
-  line-height: 1.45;
-}
-
-.signature {
-  font-family: 'Parisienne', cursive;
-  font-size: 28px;
-  color: #701705;
-  margin-top: 18px;
-}
-
-.polaroid {
-  align-self: center;
-  justify-self: center;
-  width: min(230px, 100%);
-  background: #fff7f4;
-  padding: 12px 12px 35px;
-  box-shadow: 0 9px 15px #70170525;
-  transform: rotate(4deg);
-  transition: transform .35s ease;
-  cursor: grab;
-}
-
-.polaroid:hover {
-  transform: rotate(0deg) translateY(-8px);
-}
-
-.photo-placeholder {
-  aspect-ratio: 3 / 4;
-  background:
-    linear-gradient(145deg, #c6d0d9, #8194ac 60%, #526783);
-  display: grid;
-  place-items: center;
-  color: #701705;
-  text-align: center;
-  padding: 20px;
-  font-size: 14px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.polaroid-caption {
-  text-align: center;
-  font-family: 'Parisienne', cursive;
-  font-size: 23px;
-  margin-top: 9px;
-}
-
-.tape {
-  position: absolute;
-  width: 85px;
-  height: 25px;
-  top: -10px;
-  left: 40%;
-  background: #e8bdb3c9;
-  transform: rotate(-7deg);
-  box-shadow: 0 2px 5px #00000012;
-}
-
-.book {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin: 75px 3% 65px;
-  box-shadow: 0 18px 25px #70170525;
-  transform: rotate(-.5deg);
-}
-
-.book-page {
-  min-height: 510px;
-  background: var(--paper);
-  padding: 35px 9%;
-  position: relative;
-  text-align: center;
-}
-
-.book-page:first-child {
-  border-right: 2px solid #e8c8c0;
-}
-
-.book-page h2 {
-  font-family: 'Parisienne', cursive;
-  color: #701705;
-  font-size: 43px;
-  font-weight: 400;
-  margin: 5px 0 20px;
-}
-
-.book-page h3 {
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  color: #701705;
-  font-size: 21px;
-  font-weight: 400;
-  margin: 24px 0 7px;
-}
-
-.book-page p {
-  font-size: 16px;
-  line-height: 1.5;
-  margin: 5px 0;
-}
-
-.book-page .small {
-  font-size: 13px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.stamp {
-  display: inline-block;
-  border: 1px dashed #701705;
-  padding: 12px 18px;
-  margin: 20px 0;
-  transform: rotate(-3deg);
-  font-family: 'Playfair Display', serif;
-  font-size: 13px;
-  background: #fff7f4;
-}
-
-.skills {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px 15px;
-  margin-top: 15px;
-  text-align: left;
-}
-
-.skills span {
-  border-bottom: 1px dotted #c58b80;
-  padding: 5px;
-  font-size: 15px;
-}
-
-.section-label {
-  text-align: center;
-  color: #701705;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 4px;
-  margin: 70px 0 20px;
-}
-
-.projects {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 28px;
-  margin: 25px 5%;
-}
-
-.project {
-  background: var(--paper);
-  padding: 14px;
-  box-shadow: 0 10px 18px #70170520;
-  transition: transform .3s ease;
-}
-
-.project:hover {
-  transform: translateY(-8px) rotate(-1deg);
-}
-
-.project-art {
-  min-height: 220px;
-  background: linear-gradient(145deg, #f8d8d1, #d99a8d);
-  display: grid;
-  place-items: center;
-  color: #701705;
-  font-family: 'Parisienne', cursive;
-  font-size: 45px;
-}
-
-.project h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 20px;
-  font-weight: 400;
-  margin: 14px 4px 4px;
-}
-
-.project p {
-  font-size: 15px;
-  margin: 4px;
-}
-
-.contact {
-  background: var(--paper);
-  margin: 80px 7% 30px;
-  padding: 45px 20px;
-  text-align: center;
-  box-shadow: 0 10px 20px #70170520;
-}
-
-.contact h2 {
-  font-family: 'Parisienne', cursive;
-  color: #701705;
-  font-size: 58px;
-  font-weight: 400;
-  margin: 0 0 12px;
-}
-
-.contact a {
-  display: inline-block;
-  margin-top: 15px;
-  text-decoration: none;
-  border-bottom: 1px solid #617b9d;
-  font-size: 18px;
-}
-
-.topline .social-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  margin-left: 12px;
-  vertical-align: middle;
-  color: #0a66c2;
-  text-decoration: none;
-}
-
-.social-icon svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.topline .substack-icon,
-.contact-links .substack-icon {
-  color: #ff6719;
-}
-
-.contact-links {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 24px;
-  margin-top: 22px;
-}
-
-.contact-links .social-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  margin: 0;
-  border: 0;
-  color: #0a66c2;
-  transition: transform .2s ease;
-}
-
-.contact-links .social-icon:hover,
-.topline .social-icon:hover {
-  transform: translateY(-3px);
-}
-
-footer {
-  text-align: center;
-  color: #701705;
-  font-size: 11px;
-  letter-spacing: 2px;
-  padding: 30px 10px;
-}
-
-.floaty {
-  animation: drift 5s ease-in-out infinite;
-}
-
-@keyframes drift {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-9px) rotate(2deg); }
-}
-
-@media (max-width: 700px) {
-  .topline { font-size: 9px; }
-  .topline a { margin-left: 8px; }
-  .cover { min-height: 280px; padding: 35px 15px; }
-  .cover h1 { margin: 55px 0; }
-  .about-sheet { grid-template-columns: 1fr; margin: 0 2% 50px; padding: 35px 8%; }
-  .polaroid { width: 190px; }
-  .book { grid-template-columns: 1fr; margin: 50px 1%; }
-  .book-page { min-height: 0; padding: 35px 8%; }
-  .book-page:first-child { border-right: 0; border-bottom: 2px solid #e8c8c0; }
-  .projects { grid-template-columns: 1fr; margin: 20px 2%; }
-}
-.project {
-  position: relative;
-}
-
-.paperclip-badge {
-  position: absolute;
-  z-index: 3;
-  top: -17px;
-  right: 24px;
-  width: 25px;
-  height: 43px;
-  display: block;
-  transform: rotate(13deg);
-  filter: drop-shadow(2px 4px 3px #70170545);
-  pointer-events: none;
-}
-
-.paperclip-badge svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141414">
+  <title>Emine Bahadir — Portfolio 2026</title>
+  <meta name="description" content="The personal portfolio and creative archive of Emine Bahadir.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
 </head>
-
 <body>
+  <div class="site-shell">
+    <nav class="top-nav" aria-label="Main navigation">
+      <a class="wordmark" href="./index.html">EB <span>Personal archive</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="./projects.html">Projects <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
 
-<div class="topline">
-  <span>Emine Bahadir · Personal Archive</span>
-  <div>
-    <a href="#about">About</a>
-    <a href="#work">Work</a>
-    <a href="#contact">Contact</a>
-    <a class="social-icon" href="https://www.linkedin.com/in/emine-baha01/" target="_blank" rel="noopener noreferrer" aria-label="Visit Emine on LinkedIn" title="LinkedIn">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM8 18H5V9h3v9ZM6.5 7.75A1.75 1.75 0 1 1 6.5 4.25a1.75 1.75 0 0 1 0 3.5ZM19 18h-3v-4.38c0-1.05-.02-2.4-1.46-2.4-1.46 0-1.69 1.14-1.69 2.32V18h-3V9h2.88v1.23h.04c.4-.76 1.38-1.56 2.84-1.56C18.65 8.67 19 10.6 19 13.1V18Z"/></svg>
-    </a>
-    <a class="social-icon substack-icon" href="https://substack.com/@emibahaa" target="_blank" rel="noopener noreferrer" aria-label="Visit Emine on Substack" title="Substack">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h18v2H3zM3 7h18v2H3zM3 11h18v2H3zM3 15l9 6 9-6v-2H3z"/></svg>
-    </a>
+    <main>
+      <section class="folder hero-folder" aria-labelledby="hero-title">
+        <div class="folder-tab">Designed by Emine Bahadir</div>
+        <div class="folder-inner">
+          <div class="hero-kicker">A personal archive · Learning · Creativity · Design</div>
+          <h1 id="hero-title">Portfolio <span>2026</span></h1>
+          <div class="hero-bottom">
+            <div class="hero-note">
+              <p class="eyebrow">An evolving collection</p>
+              <p>Ideas, experiences and projects shaped by curiosity.</p>
+            </div>
+            <figure class="hero-polaroid">
+              <span class="clip clip-top" aria-hidden="true"></span>
+              <img src="./IMG_0375.JPG" alt="Portrait of Emine Bahadir">
+              <figcaption>Emine Bahadir · 2026</figcaption>
+            </figure>
+            <div class="hero-contact">
+              <span>Find me here</span>
+              <a href="mailto:emine.bahadir0@gmail.com">emine.bahadir0@gmail.com</a>
+              <a href="https://www.linkedin.com/in/emine-baha01/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a href="https://substack.com/@emibahaa" target="_blank" rel="noopener noreferrer">Substack ↗</a>
+            </div>
+          </div>
+          <div class="folder-index">VOL. 01 <span>TORONTO · 2026</span></div>
+        </div>
+        <div class="doily doily-hero" aria-hidden="true"></div>
+      </section>
+
+      <section class="about-intro" id="about">
+        <div class="section-heading">
+          <span class="eyebrow light">A few pages from my story</span>
+          <h2>About <em>me</em></h2>
+        </div>
+        <div class="binder-spread">
+          <div class="binder-page left-page">
+            <div class="page-number">01 / BACKGROUND</div>
+            <h3 class="script-heading">About</h3>
+            <p class="page-lede">A little about the work, skills and experiences that have shaped my path.</p>
+
+            <div class="info-block">
+              <h4>Work experience &amp; interests</h4>
+              <div class="timeline-item">
+                <span class="timeline-dot"></span>
+                <div><strong>Education &amp; learning</strong><p>Experience supporting learning, participation and development.</p></div>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-dot"></span>
+                <div><strong>Creative projects</strong><p>Developing educational resources, presentations and visual learning materials.</p></div>
+              </div>
+              <div class="timeline-item">
+                <span class="timeline-dot"></span>
+                <div><strong>Digital exploration</strong><p>Exploring technology, design and new ways to create meaningful experiences.</p></div>
+              </div>
+            </div>
+
+            <div class="info-block">
+              <h4>Skills</h4>
+              <div class="tag-list">
+                <span>Communication</span><span>Problem solving</span><span>Digital literacy</span>
+                <span>Creative thinking</span><span>Collaboration</span><span>Learning design</span>
+                <span>Adaptability</span><span>Organization</span>
+              </div>
+            </div>
+
+            <div class="info-block">
+              <h4>Languages &amp; tools</h4>
+              <p>English · Turkish</p>
+              <p>Digital learning tools · Canva · Creative software</p>
+            </div>
+            <div class="fabric-swatches" aria-hidden="true"><span></span><span></span><span></span></div>
+          </div>
+
+          <div class="binder-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+
+          <div class="binder-page right-page">
+            <div class="page-number">02 / THE PERSON</div>
+            <div class="bio-note">
+              <span class="clip note-clip" aria-hidden="true"></span>
+              <p class="eyebrow">A note to begin</p>
+              <p>Hello, I'm Emine. Welcome to my little corner of the internet. I'm passionate about creativity, learning, design and exploring the possibilities of technology. I love bringing ideas to life and discovering new ways to create meaningful experiences.</p>
+            </div>
+            <figure class="about-polaroid">
+              <span class="clip clip-top" aria-hidden="true"></span>
+              <img src="./IMG_0375.JPG" alt="Black and white portrait of Emine Bahadir">
+              <figcaption>In the making</figcaption>
+            </figure>
+
+            <div class="right-columns">
+              <div class="info-block">
+                <h4>Education</h4>
+                <p><strong>York University</strong><br>2023–2026<br>Bachelor of Arts (Honours), Educational Studies</p>
+                <p><strong>Seneca Polytechnic</strong><br>2020–2022<br>Early Childhood Education Diploma</p>
+              </div>
+              <div class="info-block">
+                <h4>Awards &amp; certifications</h4>
+                <p>Additional certifications and professional learning will be added here.</p>
+              </div>
+            </div>
+
+            <div class="business-stamp">
+              <span>PERSONAL ARCHIVE</span>
+              <strong>EMINE BAHADIR</strong>
+              <a href="mailto:emine.bahadir0@gmail.com">EMINE.BAHADIR0@GMAIL.COM</a>
+            </div>
+            <h3 class="script-heading me-heading">Me</h3>
+            <div class="lace-edge" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="next-chapter">
+        <p class="eyebrow light">Turn the page</p>
+        <h2>There's more to explore.</h2>
+        <p>A collection of projects, ideas and learning experiences.</p>
+        <a class="paper-button" href="./projects.html">Explore my projects <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Emine Bahadir · Portfolio 2026</span>
+      <a href="mailto:emine.bahadir0@gmail.com">Let's connect ↗</a>
+    </footer>
   </div>
-</div>
-
-<main class="page">
-
-  <header class="cover">
-    <div class="cover-small">Design — Portfolio — Personal Archive</div>
-    <h1>Portfolio</h1>
-    <div class="cover-bottom">
-    </div>
-  </header>
-
-  <section class="paper about-sheet" id="about">
-    <div class="about-copy">
-      <div class="small">A little introduction</div>
-      <h2 class="script">About me</h2>
-      <p>
-        Hello, I'm Emine. Welcome to my little corner of the internet.
-        I'm passionate about creativity, learning, design and exploring
-        the possibilities of technology. I love bringing ideas to life
-        and discovering new ways to create meaningful experiences.
-      </p>
-      <div class="signature">Emine ♡</div>
-    </div>
-
-    <div class="polaroid floaty">
-      <div class="tape"></div>
-      <img
-  src="IMG_0375.JPG"
-  alt="Portrait of Emine Bahadir"
-  style="width:100%; aspect-ratio:3/4; object-fit:cover; display:block;"
->
-      <div class="polaroid-caption">A little piece of me</div>
-    </div>
-  </section>
-
-  <div class="section-label">A collection of my work & experiences</div>
-
- 
-<section class="book">
-  <div class="book-page">
-    <h2>My journey</h2>
-    <p class="small">A little about my background</p>
-
-    <div class="stamp">
-      EMINE BAHADIR<br>
-      PERSONAL PORTFOLIO<br>
-      EST. 2026
-    </div>
-
-    <h3>Experience</h3>
-    <p>Education &amp; learning</p>
-    <p>Creative projects</p>
-    <p>Digital exploration</p>
-
-    <h3>Education</h3>
-    <p><strong>York University</strong> · 2023–2026</p>
-    <p>Bachelor of Arts (Honours), Educational Studies</p>
-    <p><strong>Seneca Polytechnic</strong> · 2020–2022</p>
-    <p>Early Childhood Education Diploma</p>
-  </div>
-
-  <div class="book-page">
-    <h2>Little details</h2>
-
-    <h3>Interests</h3>
-    <p>Technology · Design · Innovation</p>
-    <p>Digital learning · Creative expression</p>
-
-    <h3>Strengths</h3>
-    <p>Communication</p>
-    <p>Creativity and adaptability</p>
-    <p>Organization and collaboration</p>
-
-    <h3>Skills</h3>
-    <div class="skills">
-      <span>Communication</span>
-      <span>Problem solving</span>
-      <span>Digital literacy</span>
-      <span>Creative thinking</span>
-      <span>Collaboration</span>
-      <span>Learning design</span>
-    </div>
-  </div>
-</section>
-
-
-  <div class="section-label" id="work">My Projects</div>
-
-  <section class="projects">
-    <article class="project">
-      <span class="paperclip-badge" aria-hidden="true">
-        <svg viewBox="0 0 40 64" role="presentation">
-          <defs><linearGradient id="clip-metal" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ffffff"/><stop offset="22%" stop-color="#9da3ab"/>
-            <stop offset="48%" stop-color="#f8fafc"/><stop offset="72%" stop-color="#707782"/>
-            <stop offset="100%" stop-color="#e4e7eb"/>
-          </linearGradient></defs>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28a5 5 0 0 1-10 0V17" fill="none" stroke="#444b55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".3" transform="translate(2 2)"/>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28a5 5 0 0 1-10 0V17" fill="none" stroke="url(#clip-metal)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity=".95"/>
-        </svg>
-      </span>
-      <span class="paperclip-badge" aria-hidden="true">
-        <svg viewBox="0 0 40 64" role="presentation">
-          <defs><linearGradient id="clip-metal" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ffffff"/><stop offset="22%" stop-color="#9da3ab"/>
-            <stop offset="48%" stop-color="#f8fafc"/><stop offset="72%" stop-color="#707782"/>
-            <stop offset="100%" stop-color="#e4e7eb"/>
-          </linearGradient></defs>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28a5 5 0 0 1-10 0V17" fill="none" stroke="#6f3c32" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".28" transform="translate(2 2)"/>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28a5 5 0 0 1-10 0V17" fill="none" stroke="url(#clip-metal)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity=".85"/>
-        </svg>
-      </span>
-      <div class="project-art" style="padding:0; overflow:hidden;">
-        <iframe src="./EDST%204300%20presentation.pdf#page=1&view=FitH" title="Children Should Not Fit Into Adult-sized Expectations" style="width:100%; height:260px; border:0; display:block;"></iframe>
-      </div>
-      <h3>Children Should Not Fit Into Adult-sized Expectations</h3>
-      <p>Academic presentation · Educational research</p>
-      <a href="./EDST%204300%20presentation.pdf" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin:10px 4px; color:#701705;">View full project ↗</a>
-    </article>
-    <article class="project">
-      <span class="paperclip-badge" aria-hidden="true">
-        <svg viewBox="0 0 40 64" role="presentation">
-          <defs><linearGradient id="clip-metal" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ffffff"/><stop offset="22%" stop-color="#9da3ab"/>
-            <stop offset="48%" stop-color="#f8fafc"/><stop offset="72%" stop-color="#707782"/>
-            <stop offset="100%" stop-color="#e4e7eb"/>
-          </linearGradient></defs>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28a5 5 0 0 1-10 0V17" fill="none" stroke="#444b55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".3" transform="translate(2 2)"/>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28a5 5 0 0 1-10 0V17" fill="none" stroke="url(#clip-metal)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity=".95"/>
-        </svg>
-      </span>
-      <div class="project-art" style="padding:0; overflow:hidden;">
-        <iframe src="./kaplanco-floorplan.pdf#page=1&view=FitH" title="KaplanCo 3D Floor Plan" style="width:100%; height:260px; border:0; display:block;"></iframe>
-      </div>
-      <h3>Interactive 3D Floor Plan</h3>
-      <p>KaplanCo FloorPlanner · 3D Interior Design</p>
-      <a href="./kaplanco-floorplan.pdf" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin:10px 4px; color:#701705;">View full project ↗</a>
-      <a href="https://www.kaplanco.com/secure/myKaplan/planner5d.asp?key=7c63a828b659798723b45d5cd1d05d13" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin:10px 4px; color:#701705;">Explore 3D project ↗</a>
-    </article>
-    <article class="project">
-      <span class="paperclip-badge" aria-hidden="true">
-        <svg viewBox="0 0 40 64" role="presentation">
-          <defs><linearGradient id="clip-metal" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ffffff"/><stop offset="22%" stop-color="#9da3ab"/>
-            <stop offset="48%" stop-color="#f8fafc"/><stop offset="72%" stop-color="#707782"/>
-            <stop offset="100%" stop-color="#e4e7eb"/>
-          </linearGradient></defs>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28a5 5 0 0 1-10 0V17" fill="none" stroke="#444b55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".3" transform="translate(2 2)"/>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28a5 5 0 0 1-10 0V17" fill="none" stroke="url(#clip-metal)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity=".95"/>
-        </svg>
-      </span>
-      <div class="project-art" style="padding:0; overflow:hidden;">
-        <iframe src="./Andrew%E2%80%99s%20Loose%20Tooth%20by%20Robert%20Munsch.pdf#page=1&view=FitH" title="Andrew’s Loose Tooth" style="width:100%; height:260px; border:0; display:block;"></iframe>
-      </div>
-      <h3>Andrew’s Loose Tooth</h3>
-      <p>Supporting Early Literacy · Literacy activities</p>
-      <a href="./Andrew%E2%80%99s%20Loose%20Tooth%20by%20Robert%20Munsch.pdf" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin:10px 4px; color:#701705;">View full project ↗</a>
-    </article>
-    <article class="project">
-      <span class="paperclip-badge" aria-hidden="true">
-        <svg viewBox="0 0 40 64" role="presentation">
-          <defs><linearGradient id="clip-metal" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ffffff"/><stop offset="22%" stop-color="#9da3ab"/>
-            <stop offset="48%" stop-color="#f8fafc"/><stop offset="72%" stop-color="#707782"/>
-            <stop offset="100%" stop-color="#e4e7eb"/>
-          </linearGradient></defs>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28a5 5 0 0 1-10 0V17" fill="none" stroke="#444b55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".3" transform="translate(2 2)"/>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28a5 5 0 0 1-10 0V17" fill="none" stroke="url(#clip-metal)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity=".95"/>
-        </svg>
-      </span>
-      <div class="project-art" style="padding:0; overflow:hidden;">
-        <iframe src="./Community.pdf#page=1&view=FitH" title="Community and Difference" style="width:100%; height:260px; border:0; display:block;"></iframe>
-      </div>
-      <h3>Community and Difference</h3>
-      <p>Seminar presentation · Varieties of Multiculturalism</p>
-      <a href="./Community.pdf" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin:10px 4px; color:#701705;">View full project ↗</a>
-    </article>
-    <article class="project">
-      <span class="paperclip-badge" aria-hidden="true">
-        <svg viewBox="0 0 40 64" role="presentation">
-          <defs><linearGradient id="clip-metal" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ffffff"/><stop offset="22%" stop-color="#9da3ab"/>
-            <stop offset="48%" stop-color="#f8fafc"/><stop offset="72%" stop-color="#707782"/>
-            <stop offset="100%" stop-color="#e4e7eb"/>
-          </linearGradient></defs>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28a5 5 0 0 1-10 0V17" fill="none" stroke="#444b55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".3" transform="translate(2 2)"/>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28a5 5 0 0 1-10 0V17" fill="none" stroke="url(#clip-metal)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity=".95"/>
-        </svg>
-      </span>
-      <div class="project-art" style="padding:0; overflow:hidden;">
-        <iframe src="./412%20brochure%20-%20anti%20bias%20education%20.pdf#page=1&view=FitH" title="Anti-Bias Education" style="width:100%; height:260px; border:0; display:block;"></iframe>
-      </div>
-      <h3>Anti-Bias Education</h3>
-      <p>Educational resource · Inclusive learning</p>
-      <a href="./412%20brochure%20-%20anti%20bias%20education%20.pdf" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin:10px 4px; color:#701705;">View full project ↗</a>
-    </article>
-    <article class="project">
-      <span class="paperclip-badge" aria-hidden="true">
-        <svg viewBox="0 0 40 64" role="presentation">
-          <defs><linearGradient id="clip-metal" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ffffff"/><stop offset="22%" stop-color="#9da3ab"/>
-            <stop offset="48%" stop-color="#f8fafc"/><stop offset="72%" stop-color="#707782"/>
-            <stop offset="100%" stop-color="#e4e7eb"/>
-          </linearGradient></defs>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28a5 5 0 0 1-10 0V17" fill="none" stroke="#444b55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".3" transform="translate(2 2)"/>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28a5 5 0 0 1-10 0V17" fill="none" stroke="url(#clip-metal)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity=".95"/>
-        </svg>
-      </span>
-      <div class="project-art" style="padding:0; overflow:hidden;">
-        <iframe src="./Activity%20Journal%20Lesson%20Plan.pdf#page=1&view=FitH" title="Activity Journal Lesson Plan" style="width:100%; height:260px; border:0; display:block;"></iframe>
-      </div>
-      <h3>Activity Journal Lesson Plan</h3>
-      <p>Lesson planning · Learning activities</p>
-      <a href="./Activity%20Journal%20Lesson%20Plan.pdf" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin:10px 4px; color:#701705;">View full project ↗</a>
-    </article>
-    <article class="project">
-      <span class="paperclip-badge" aria-hidden="true">
-        <svg viewBox="0 0 40 64" role="presentation">
-          <defs><linearGradient id="clip-metal" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ffffff"/><stop offset="22%" stop-color="#9da3ab"/>
-            <stop offset="48%" stop-color="#f8fafc"/><stop offset="72%" stop-color="#707782"/>
-            <stop offset="100%" stop-color="#e4e7eb"/>
-          </linearGradient></defs>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28a5 5 0 0 1-10 0V17" fill="none" stroke="#444b55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".3" transform="translate(2 2)"/>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28a5 5 0 0 1-10 0V17" fill="none" stroke="url(#clip-metal)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity=".95"/>
-        </svg>
-      </span>
-      <div class="project-art" style="padding:0; overflow:hidden;">
-        <iframe src="./Gallery%20walk%20poster.pdf#page=1&view=FitH" title="Gallery Walk Poster" style="width:100%; height:260px; border:0; display:block;"></iframe>
-      </div>
-      <h3>Gallery Walk Poster</h3>
-      <p>Visual learning resource · Collaborative learning</p>
-      <a href="./Gallery%20walk%20poster.pdf" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin:10px 4px; color:#701705;">View full project ↗</a>
-    </article>
-    <article class="project">
-      <span class="paperclip-badge" aria-hidden="true">
-        <svg viewBox="0 0 40 64" role="presentation">
-          <defs><linearGradient id="clip-metal" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ffffff"/><stop offset="22%" stop-color="#9da3ab"/>
-            <stop offset="48%" stop-color="#f8fafc"/><stop offset="72%" stop-color="#707782"/>
-            <stop offset="100%" stop-color="#e4e7eb"/>
-          </linearGradient></defs>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28a5 5 0 0 1-10 0V17" fill="none" stroke="#444b55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".3" transform="translate(2 2)"/>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28a5 5 0 0 1-10 0V17" fill="none" stroke="url(#clip-metal)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity=".95"/>
-        </svg>
-      </span>
-      <div class="project-art" style="padding:0; overflow:hidden;">
-        <iframe src="./Social%20learning%20theory%20presentation%20EDST1100.pdf#page=1&view=FitH" title="Social Learning Theory" style="width:100%; height:260px; border:0; display:block;"></iframe>
-      </div>
-      <h3>Social Learning Theory</h3>
-      <p>Academic presentation · Educational theory</p>
-      <a href="./Social%20learning%20theory%20presentation%20EDST1100.pdf" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin:10px 4px; color:#701705;">View full project ↗</a>
-    </article>
-    <article class="project">
-      <span class="paperclip-badge" aria-hidden="true">
-        <svg viewBox="0 0 40 64" role="presentation">
-          <defs><linearGradient id="clip-metal" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ffffff"/><stop offset="22%" stop-color="#9da3ab"/>
-            <stop offset="48%" stop-color="#f8fafc"/><stop offset="72%" stop-color="#707782"/>
-            <stop offset="100%" stop-color="#e4e7eb"/>
-          </linearGradient></defs>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28a5 5 0 0 1-10 0V17" fill="none" stroke="#444b55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".3" transform="translate(2 2)"/>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28a5 5 0 0 1-10 0V17" fill="none" stroke="url(#clip-metal)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity=".95"/>
-        </svg>
-      </span>
-      <div class="project-art" style="padding:0; overflow:hidden;">
-        <iframe src="./Theorist%20Infographic%3B%20CompareContrast.pdf#page=1&view=FitH" title="Theorist Infographic: Compare & Contrast" style="width:100%; height:260px; border:0; display:block;"></iframe>
-      </div>
-      <h3>Theorist Infographic: Compare & Contrast</h3>
-      <p>Educational infographic · Learning theories</p>
-      <a href="./Theorist%20Infographic%3B%20CompareContrast.pdf" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin:10px 4px; color:#701705;">View full project ↗</a>
-    </article>
-    <article class="project">
-      <span class="paperclip-badge" aria-hidden="true">
-        <svg viewBox="0 0 40 64" role="presentation">
-          <defs><linearGradient id="clip-metal" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ffffff"/><stop offset="22%" stop-color="#9da3ab"/>
-            <stop offset="48%" stop-color="#f8fafc"/><stop offset="72%" stop-color="#707782"/>
-            <stop offset="100%" stop-color="#e4e7eb"/>
-          </linearGradient></defs>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28a5 5 0 0 1-10 0V17" fill="none" stroke="#444b55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".3" transform="translate(2 2)"/>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28a5 5 0 0 1-10 0V17" fill="none" stroke="url(#clip-metal)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M27 10V43a13 13 0 0 1-26 0V13a9 9 0 0 1 18 0v28" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity=".95"/>
-        </svg>
-      </span>
-      <div class="project-art" style="padding:0; overflow:hidden;">
-        <iframe src="./mini%20lesson%20plan.pdf#page=1&view=FitH" title="Mini Lesson Plan" style="width:100%; height:260px; border:0; display:block;"></iframe>
-      </div>
-      <h3>Mini Lesson Plan</h3>
-      <p>Instructional design · Mini lesson</p>
-      <a href="./mini%20lesson%20plan.pdf" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin:10px 4px; color:#701705;">View full project ↗</a>
-    </article>
-  </section>
-
-  <section class="contact" id="contact">
-    <h2>Let's connect</h2>
-    <p>Thank you for taking a little look around my world.</p>
-    <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=emine.bahadir0@gmail.com" target="_blank" rel="noopener noreferrer">
-      emine.bahadir0@gmail.com ♡
-    </a>
-    <div class="contact-links">
-      <a class="social-icon" href="https://www.linkedin.com/in/emine-baha01/" target="_blank" rel="noopener noreferrer" aria-label="Visit Emine on LinkedIn" title="LinkedIn">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM8 18H5V9h3v9ZM6.5 7.75A1.75 1.75 0 1 1 6.5 4.25a1.75 1.75 0 0 1 0 3.5ZM19 18h-3v-4.38c0-1.05-.02-2.4-1.46-2.4-1.46 0-1.69 1.14-1.69 2.32V18h-3V9h2.88v1.23h.04c.4-.76 1.38-1.56 2.84-1.56C18.65 8.67 19 10.6 19 13.1V18Z"/></svg>
-      </a>
-      <a class="social-icon substack-icon" href="https://substack.com/@emibahaa" target="_blank" rel="noopener noreferrer" aria-label="Visit Emine on Substack" title="Substack">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h18v2H3zM3 7h18v2H3zM3 11h18v2H3zM3 15l9 6 9-6v-2H3z"/></svg>
-      </a>
-    </div>
-  </section>
-
-
-</main>
-
-
-
 </body>
 </html>
