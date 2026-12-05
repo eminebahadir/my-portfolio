@@ -59,37 +59,49 @@ a { color: inherit; }
 .cover {
   min-height: 370px;
   position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   margin: 10px 0 48px;
   padding: 55px 30px;
-  background: #FEEBE7;
   color: #701705;
-  box-shadow: 0 15px 25px #70170530;
-  border: 1px solid #FEEBE7;
-  overflow: hidden;
+  background:
+    linear-gradient(145deg, #fff8f5 0%, transparent 42%),
+    linear-gradient(35deg, transparent 49.5%, #e8bfb5 50%, #fff7f3 50.5%, transparent 51%),
+    linear-gradient(325deg, transparent 49.5%, #d9a99e 50%, #fff5f1 50.5%, transparent 51%),
+    linear-gradient(180deg, #fce1da 0%, #FEEBE7 48%, #f8d9d1 100%);
+  border: 1px solid #f1cfc6;
+  border-radius: 8px;
+  box-shadow: 0 22px 30px #70170530, inset 0 2px 5px #ffffffc9;
   transform: rotate(-1deg);
+  transform-style: preserve-3d;
+  overflow: hidden;
 }
 
 .cover::before {
   content: "";
   position: absolute;
-  inset: 0;
-  opacity: .22;
-  background-image: repeating-linear-gradient(
-    0deg, transparent 0 3px, #ffffff12 4px
-  );
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 68%;
+  background: linear-gradient(155deg, #fff8f4 0%, #f6d4cb 52%, #e9bdb2 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  filter: drop-shadow(0 8px 7px #70170535);
   pointer-events: none;
 }
 
 .cover::after {
   content: "";
   position: absolute;
-  width: 130%;
-  height: 150%;
-  left: -15%;
-  top: -80%;
-  border: 1px solid #ffffff35;
-  border-radius: 50%;
-  box-shadow: 0 0 0 25px #ffffff08, 0 0 0 50px #ffffff06;
+  z-index: 1;
+  inset: auto 0 0;
+  height: 57%;
+  background: linear-gradient(25deg, #e7b9af 0%, #fff2ed 48%, #f4d3ca 100%);
+  clip-path: polygon(0 100%, 50% 8%, 100% 100%);
+  filter: drop-shadow(0 -5px 5px #70170518);
+  pointer-events: none;
 }
 
 .cover-small {
