@@ -167,3 +167,11 @@ a { color: inherit; }
   .project-preview { height:250px; }
 }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; } }
+
+/* Substack icon beneath the footer contact link */
+.footer-connect { display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+.footer-connect > a:first-child { color:inherit; text-decoration:none; }
+.substack-icon { display:inline-flex; width:30px; height:30px; transition:transform .2s ease; }
+.substack-icon svg { display:block; width:100%; height:100%; }
+.substack-icon:hover { transform:translateY(-3px) rotate(-4deg); }
+@media (max-width:540px) { .footer-connect { align-items:flex-start; } }
