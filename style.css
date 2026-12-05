@@ -259,3 +259,22 @@ a { color: inherit; }
     box-shadow:0 0 1px #222;
   }
 }
+
+
+/* Compact project index on the reverse of the binder page */
+.page-back .back-page-content { position:relative; z-index:1; padding-top:10px; }
+.page-back .back-page-content h2 { margin:8px 0 5px; font:clamp(38px,4.2vw,54px)/1 var(--script); font-weight:400; color:#282721; }
+.page-back .back-page-content h2 em { color:#95866e; font-style:normal; }
+.page-back .projects-page-intro { max-width:360px; margin:0 0 15px; color:#69645b; font-size:9px; line-height:1.55; }
+.right-page-projects { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; margin:12px 0 15px; }
+.right-project { min-height:104px; display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:5px; padding:11px 10px; border:1px solid #d9d0c2; background:rgba(255,253,247,.78); color:#302d27; text-decoration:none; box-shadow:0 3px 7px #0000000a; transition:transform .2s,background .2s; }
+.right-project:hover { transform:translateY(-2px); background:#fffdf7; }
+.right-project span { color:#9a8c78; font-size:8px; letter-spacing:.14em; }
+.right-project strong { font:14px/1.2 Georgia,serif; font-weight:400; }
+.right-project small { margin-top:auto; color:#817767; font-size:8px; }
+.page-back .page-turn-button { margin-top:2px; }
+@media (max-width:800px) {
+  .right-page-projects { gap:7px; }
+  .right-project { min-height:92px; padding:9px 8px; }
+  .right-project strong { font-size:12px; }
+}
