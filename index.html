@@ -115,14 +115,20 @@ a { color: inherit; }
 
 .cover h1 {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   font-family: 'Parisienne', cursive;
-  font-size: clamp(40px, 6vw, 72px);
+  font-size: clamp(76px, 12vw, 138px);
   font-weight: 400;
   line-height: 1;
   text-align: center;
   margin: 38px 0 20px;
-  text-shadow: 0 5px 2px #00000030;
+  color: #d7d9dc;
+  background: linear-gradient(145deg, #ffffff 0%, #bfc3c9 22%, #f8f9fa 38%, #858b94 53%, #e8eaed 68%, #a3a8b0 84%, #ffffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 0 #ffffff) drop-shadow(0 5px 0 #8b9098) drop-shadow(0 9px 5px #4d30304d);
+  transform: translateZ(18px);
 }
 
 .cover-bottom {
