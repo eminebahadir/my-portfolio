@@ -284,3 +284,32 @@ a:hover, button:hover, [role="button"]:hover, .project-card:hover,
 
 /* Number labels for the six Selected Projects cards */
 .showcase-project-heading .project-number { display:block; margin-bottom:7px; color:#6E1F33; font-size:9px; font-weight:700; letter-spacing:.16em; }
+
+
+/* Rose-gold wire paperclips: rear half sits behind each polaroid photo */
+.hero-polaroid, .about-polaroid { isolation:isolate; }
+.hero-polaroid img, .about-polaroid img { position:relative; z-index:2; }
+.clip-back, .clip-front {
+  position:absolute;
+  z-index:1;
+  display:block;
+  pointer-events:none;
+  background:url("./paperclip.svg") center / 100% 100% no-repeat;
+  filter:drop-shadow(0 1px 1px rgba(80,45,35,.18));
+}
+.clip-back { clip-path:inset(0 0 49% 0); }
+.clip-front { z-index:3; clip-path:inset(49% 0 0 0); }
+.hero-polaroid .clip-back, .hero-polaroid .clip-front {
+  width:42px;
+  height:62px;
+  top:-25px;
+  right:13px;
+  transform:rotate(12deg);
+}
+.about-polaroid .clip-back, .about-polaroid .clip-front {
+  width:31px;
+  height:48px;
+  top:-20px;
+  right:5px;
+  transform:rotate(12deg);
+}
