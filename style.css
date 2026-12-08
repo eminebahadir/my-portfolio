@@ -280,3 +280,7 @@ a:hover, button:hover, [role="button"]:hover, .project-card:hover,
 [data-flip-forward]:hover, [data-flip-back]:hover {
   filter: brightness(1.055) drop-shadow(0 2px 3px rgba(201, 132, 143, .24));
 }
+
+
+/* Number labels for the six Selected Projects cards */
+.showcase-project-heading .project-number { display:block; margin-bottom:7px; color:#6E1F33; font-size:9px; font-weight:700; letter-spacing:.16em; }
