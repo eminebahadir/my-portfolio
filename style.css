@@ -313,3 +313,68 @@ a:hover, button:hover, [role="button"]:hover, .project-card:hover,
   right:5px;
   transform:rotate(12deg);
 }
+
+
+/* Centred contact footer */
+.connect-footer {
+  display:block;
+  border-top:1px solid #6E1F33;
+  padding:42px 18px 28px;
+  color:#F7F1E8;
+  text-align:center;
+}
+.connect-footer-inner { display:flex; flex-direction:column; align-items:center; gap:17px; }
+.connect-footer h2 {
+  margin:0;
+  color:#F2D9DC;
+  font:clamp(42px,6vw,58px)/1 var(--script);
+  font-weight:400;
+}
+.connect-socials {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:24px;
+}
+.connect-icon-link {
+  width:48px;
+  height:48px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid rgba(201,132,143,.75);
+  border-radius:50%;
+  background:#F7F1E8;
+  color:#6E1F33;
+  text-decoration:none;
+  transition:transform .22s ease, box-shadow .22s ease, background .22s ease;
+}
+.connect-icon-link:hover, .connect-icon-link:focus-visible {
+  transform:translateY(-4px) scale(1.04);
+  box-shadow:0 7px 15px rgba(201,132,143,.24);
+  background:#F2D9DC;
+}
+.connect-icon-link:focus-visible { outline:2px solid #F2D9DC; outline-offset:4px; }
+.brand-icon { display:block; width:25px; height:25px; }
+.linkedin-brand-icon { fill:#0A66C2; }
+.substack-brand-icon { fill:#FF6719; }
+.gmail-brand-icon { width:27px; height:27px; }
+.connect-email {
+  color:#F2D9DC;
+  font:10px/1.5 var(--sans);
+  letter-spacing:.08em;
+  text-decoration:none;
+}
+.connect-email:hover { color:#fff; text-decoration:underline; text-underline-offset:3px; }
+.connect-copyright {
+  margin:10px 0 0;
+  color:#BFAEB0;
+  font:8px/1.5 var(--sans);
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+@media (max-width:540px) {
+  .connect-footer { padding:34px 14px 24px; }
+  .connect-socials { gap:20px; }
+  .connect-icon-link { width:46px; height:46px; }
+}
