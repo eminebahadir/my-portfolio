@@ -389,3 +389,19 @@ a:hover, button:hover, [role="button"]:hover, .project-card:hover,
 .projects-showcase-heading p {
   color:#F2D9DC;
 }
+
+/* Footer heading typography and two-tone treatment */
+.connect-footer {
+  text-transform:none;
+  letter-spacing:normal;
+}
+.connect-footer-inner { gap:24px; }
+.connect-footer h2 {
+  margin:0 0 4px;
+  color:#F7F1E8;
+  font:400 clamp(48px,7vw,76px)/.98 var(--script);
+  letter-spacing:normal;
+  text-transform:none;
+}
+.connect-heading-cream { color:#F7F1E8; }
+.connect-heading-rose { color:#C9848F; }
