@@ -165,6 +165,59 @@
   .page-front .page-controls { justify-content:space-between; }
 }
 
+
+/* Rose and burgundy finish for binder pages and interactive controls */
+:root {
+  --paper:#F7F1E8;
+  --paper-light:#fffaf5;
+  --ink:#2F2628;
+  --tab:#C9848F;
+  --line:#C9848F;
+}
+.binder-spread { background:#C9848F; box-shadow:0 22px 45px #0008,0 0 0 1px #6E1F33; }
+.binder-page,.page-back { background-color:#F7F1E8; color:#2F2628; }
+.page-back { background:linear-gradient(90deg,#e8c6cb 0%,#F7F1E8 10%,#F7F1E8 100%); box-shadow:inset 12px 0 22px rgba(110,31,51,.12); }
+.page-back::before { opacity:.12; background:repeating-linear-gradient(0deg,transparent 0 4px,#C9848F 5px,transparent 6px 9px); }
+.page-number,.back-page-content .eyebrow { color:#6E1F33; }
+.back-page-content h2,.projects-inline-header h2,.page-back .back-page-content h2 { color:#6E1F33; }
+.back-page-content h2 em,.projects-inline-header h2 em,.page-back .back-page-content h2 em { color:#C9848F; }
+.back-page-content p:not(.eyebrow),.page-back .projects-page-intro { color:#2F2628; }
+.back-page-mark { color:#6E1F33; }
+.page-turn-button { border:1px solid #6E1F33; background:#6E1F33; color:#F7F1E8; }
+.page-turn-button:hover { background:#8a3048; color:#F7F1E8; }
+.right-project { border-color:#C9848F; background:#F2D9DC; color:#2F2628; }
+.right-project span,.right-project small { color:#6E1F33; }
+.right-project:hover { background:#F7F1E8; }
+.page-front .info-block h4 { color:#6E1F33; border-color:#C9848F; }
+.page-front .info-block p,.page-front .business-stamp { color:#2F2628; }
+.page-front .business-stamp { border-color:#C9848F; }
+.page-front .business-stamp strong,.page-front .business-stamp a { color:#6E1F33; }
+.page-front .tag-list span { background:#F2D9DC; border:1px solid #C9848F; color:#2F2628; }
+.page-front .bio-note { background:#F2D9DC; border:1px solid #C9848F; }
+.page-front .bio-note .eyebrow { color:#6E1F33; }
+.page-front .lace-edge { opacity:.55; }
+.binder-page::after {
+  content:"";
+  position:absolute;
+  z-index:1;
+  top:15px;
+  left:22%;
+  width:62px;
+  height:17px;
+  background:rgba(201,132,143,.48);
+  border-left:1px solid rgba(110,31,51,.12);
+  border-right:1px solid rgba(110,31,51,.12);
+  transform:rotate(-7deg);
+  pointer-events:none;
+}
+.left-page::after { left:68%; transform:rotate(6deg); }
+.right-page::after { left:18%; }
+.page-back::after { content:""; position:absolute; top:14px; right:22%; width:58px; height:16px; background:rgba(201,132,143,.4); transform:rotate(5deg); pointer-events:none; }
+@media (max-width:800px) {
+  .binder-page::after { top:12px; }
+  .page-front.right-page { padding-bottom:24px; }
+}
+
 </style>
 </head>
 <body>
