@@ -95,6 +95,70 @@
   .person-layout .bio-note { width:100%; }
   .person-layout .bio-note p:last-child { font-size:10px; }
 }
+
+/* Refined layout for the "02 / The Person" page */
+.page-front.right-page { box-sizing:border-box; padding:38px clamp(20px,3vw,38px) 28px; }
+.page-front .person-layout {
+  grid-template-columns:minmax(0,2.2fr) minmax(82px,.95fr);
+  gap:12px;
+  align-items:start;
+  margin-top:10px;
+}
+.page-front .person-layout .bio-note {
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  padding:14px 14px 12px;
+  transform:rotate(-1.5deg);
+}
+.page-front .person-layout .bio-note p:last-child {
+  font-size:9.2px;
+  line-height:1.55;
+  margin-bottom:0;
+}
+.page-front .person-layout .about-polaroid {
+  position:relative;
+  top:auto;
+  right:auto;
+  width:100%;
+  max-width:108px;
+  box-sizing:border-box;
+  margin:10px auto 0;
+  padding:6px 6px 15px;
+  transform:rotate(5deg);
+}
+.page-front .person-layout .about-polaroid img { width:100%; }
+.page-front .compact-details { gap:10px; margin-top:10px; }
+.page-front .compact-details .info-block { margin:9px 0; }
+.page-front .compact-details .info-block h4 { margin-bottom:6px; padding-bottom:6px; }
+.page-front .compact-details .tag-list { gap:4px; }
+.page-front .compact-details .tag-list span { padding:4px 6px; font-size:7.5px; }
+.page-front .business-stamp { margin-top:10px; padding:8px 11px; gap:4px; }
+.page-front .page-controls { margin-top:9px; justify-content:flex-end; }
+.page-front .page-controls .page-turn-button { padding:9px 12px; }
+@media (max-width:1000px) and (min-width:801px) {
+  .page-front.right-page { padding:32px 18px 24px; }
+  .page-front .person-layout { grid-template-columns:minmax(0,2fr) minmax(76px,.9fr); gap:8px; }
+  .page-front .person-layout .about-polaroid { max-width:92px; }
+  .page-front .person-layout .bio-note { padding:11px; }
+  .page-front .person-layout .bio-note p:last-child { font-size:8.4px; line-height:1.48; }
+  .page-front .compact-details { grid-template-columns:1fr; }
+}
+@media (max-width:800px) {
+  .page-front.right-page { padding:34px clamp(22px,6vw,42px) 28px; }
+  .page-front .person-layout { grid-template-columns:minmax(0,2fr) minmax(88px,.9fr); gap:12px; }
+  .page-front .person-layout .about-polaroid { max-width:112px; }
+  .page-front .person-layout .bio-note p:last-child { font-size:9.5px; line-height:1.6; }
+  .page-front .compact-details { grid-template-columns:1fr; }
+}
+@media (max-width:540px) {
+  .page-front .person-layout { display:flex; flex-direction:column-reverse; align-items:center; gap:8px; }
+  .page-front .person-layout .about-polaroid { width:132px; max-width:132px; margin:8px auto 12px; }
+  .page-front .person-layout .bio-note { width:100%; }
+  .page-front .person-layout .bio-note p:last-child { font-size:10px; line-height:1.65; }
+  .page-front .page-controls { justify-content:space-between; }
+}
+
 </style>
 </head>
 <body>
