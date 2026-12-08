@@ -44,6 +44,57 @@
 @media (prefers-reduced-motion:reduce) {
   .page-flip-inner { transition:none !important; }
 }
+
+/* Binder spread layout and responsive page navigation */
+.binder-spread { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:stretch; }
+.binder-spread > .left-page { grid-column:1; grid-row:1; min-width:0; }
+.binder-spread > .page-flip { grid-column:2; grid-row:1; min-width:0; width:100%; height:100%; }
+.page-flip-inner { height:100%; min-height:100%; }
+.page-front { min-height:100%; height:100%; display:flex; flex-direction:column; }
+.person-layout { display:grid; grid-template-columns:minmax(0,1fr) 125px; gap:18px; align-items:start; margin-top:12px; }
+.person-layout .bio-note { min-width:0; margin:0; }
+.person-layout .bio-note p:last-child { font-size:10px; line-height:1.65; }
+.person-layout .about-polaroid { width:120px; margin:12px auto 0; padding:7px 7px 18px; }
+.person-layout .about-polaroid figcaption { font-size:13px; }
+.page-front .info-block { margin:16px 0; }
+.page-front .info-block h4 { margin-bottom:9px; }
+.page-front .tag-list { gap:5px; }
+.page-front .tag-list span { padding:5px 7px; font-size:8px; }
+.compact-details { display:grid; grid-template-columns:1.5fr .7fr; gap:14px; }
+.page-front .business-stamp { margin-top:auto; padding-top:12px; }
+.page-controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:14px; }
+.page-front .page-turn-button { position:relative; right:auto; bottom:auto; margin:0; }
+.mobile-page-control { display:none; }
+@media (max-width:1000px) and (min-width:801px) {
+  .binder-page { padding-left:25px; padding-right:25px; }
+  .person-layout { grid-template-columns:minmax(0,1fr) 100px; gap:10px; }
+  .person-layout .about-polaroid { width:98px; }
+  .person-layout .bio-note p:last-child { font-size:9px; }
+  .compact-details { grid-template-columns:1fr; gap:0; }
+}
+@media (max-width:800px) {
+  .binder-spread { display:block; }
+  .binder-spread > .left-page { display:block; }
+  .binder-spread > .page-flip { display:none; }
+  .binder-spread.mobile-person > .left-page { display:none; }
+  .binder-spread.mobile-person > .page-flip { display:block; }
+  .page-flip-inner { height:auto; min-height:0; transform:none !important; }
+  .page-front { display:flex; height:auto; min-height:0; }
+  .page-back { display:none; position:relative; inset:auto; transform:none; }
+  .binder-spread.is-flipped .page-front { display:none; }
+  .binder-spread.is-flipped .page-back { display:flex; }
+  .person-layout { grid-template-columns:minmax(0,1fr) 110px; gap:12px; }
+  .person-layout .about-polaroid { width:105px; }
+  .compact-details { grid-template-columns:1fr; gap:0; }
+  .mobile-page-control { display:inline-flex; }
+  .page-front .page-turn-button { position:relative; }
+}
+@media (max-width:540px) {
+  .person-layout { display:flex; flex-direction:column-reverse; align-items:center; }
+  .person-layout .about-polaroid { width:140px; margin:8px auto 14px; }
+  .person-layout .bio-note { width:100%; }
+  .person-layout .bio-note p:last-child { font-size:10px; }
+}
 </style>
 </head>
 <body>
@@ -111,92 +162,96 @@
             </div>
 
             <div class="fabric-swatches" aria-hidden="true"><span></span><span></span><span></span></div>
-
-              <p>English · Turkish</p>
-            </div>
-            <div class="fabric-swatches" aria-hidden="true"><span></span><span></span><span></span></div>
+            <button class="page-turn-button mobile-page-control" type="button" data-mobile-person>Turn Page →</button>
           </div>
-
 
           <div class="page-flip" id="about-page">
-          <div class="page-flip-inner">
-            <div class="binder-page right-page page-front">
-            <div class="page-number">02 / THE PERSON</div>
-            <div class="bio-note">
-              <p class="eyebrow">A note to begin</p>
-              <p>Hi! I'm Emi, a detail-oriented education professional with 3+ years of experience creating engaging, inclusive learning experiences. I'm skilled at identifying individual learning needs, adapting how I communicate and building strong relationships that help people grow. Passionate about bridging education and technology, I'm keen to apply these skills in Learning &amp; Development, Instructional Design, E-Learning, Corporate Training and Human Resources. Bilingual in English and Turkish, I bring cultural awareness, adaptability and a love of collaboration and continuous learning.</p>
-            </div>
-            <figure class="about-polaroid">
-              <span class="clip clip-top" aria-hidden="true"></span>
-              <img src="./IMG_0375.JPG" alt="Black and white portrait of Emine Bahadir">
-            </figure>
-
-            <div class="right-columns">
-              <div class="info-block">
-                <h4>Education</h4>
-                <p><strong>York University</strong><br>2023–2026<br>Bachelor of Arts (Honours), Educational Studies</p>
-                <p><strong>Seneca Polytechnic</strong><br>2020–2022<br>Early Childhood Education Diploma</p>
-              </div>
-            </div>
-
-            <div class="info-block">
-              <h4>Skill Repertoire</h4>
-              <div class="tag-list">
-                <span>Communication</span><span>Problem Solving</span><span>Digital Literacy</span>
-                <span>Creative Thinking</span><span>Collaboration</span><span>Learning Design</span>
-                <span>Adaptability</span><span>Organization</span>
-                <span>Digital Resource Development</span><span>Relationship Building</span>
-                <span>Attention to Detail</span><span>Time Management</span><span>Presentation Skills</span>
-                <span>Lesson Planning</span><span>Curriculum Development</span><span>Classroom Management</span>
-                <span>Individualized Support</span><span>Holistic Teaching</span>
-                <span>Reggio Emilia</span><span>Montessori</span>
-              </div>
-            </div>
-
-            <div class="info-block">
-              <h4>Digital Tools</h4>
-              <div class="tag-list">
-                <span>Canva</span><span>Microsoft Word</span><span>Microsoft PowerPoint</span>
-                <span>Microsoft Excel</span><span>Microsoft Outlook</span><span>Microsoft Teams</span>
-                <span>Google Workspace</span><span>Zoom</span>
-              </div>
-            </div>
-
-            <div class="info-block">
-              <h4>Languages</h4>
-              <p>English · Turkish</p>
-            </div>
-
-            <div class="business-stamp">
-              <span>PERSONAL ARCHIVE</span>
-              <strong>EMINE BAHADIR</strong>
-              <a href="mailto:emine.bahadir0@gmail.com">EMINE.BAHADIR0@GMAIL.COM</a>
-            </div>
-            <div class="lace-edge" aria-hidden="true"></div>
-            <button class="page-turn-button" type="button" data-flip-forward>Turn Page →</button>
-          </div>
-            <div class="binder-page page-back">
-              <span class="page-number">03 / SELECTED WORK</span>
-              <div class="back-page-content">
-                <p class="eyebrow">A growing collection</p>
-                <h2>My <em>Projects</em></h2>
-                <p class="projects-page-intro">Research, learning resources, presentations and creative explorations.</p>
-                <div class="right-page-projects">
-                  <a class="right-project" href="./EDST%204300%20presentation.pdf" target="_blank" rel="noopener noreferrer"><span>01</span><strong>Children Should Not Fit Into Adult-sized Expectations</strong><small>Academic presentation ↗</small></a>
-                  <a class="right-project" href="./kaplanco-floorplan.pdf" target="_blank" rel="noopener noreferrer"><span>02</span><strong>Interactive 3D Floor Plan</strong><small>Digital design · View PDF ↗</small></a>
-                  <a class="right-project" href="./Community.pdf" target="_blank" rel="noopener noreferrer"><span>03</span><strong>Community and Difference</strong><small>Seminar presentation ↗</small></a>
-                  <a class="right-project" href="./Activity%20Journal%20Lesson%20Plan.pdf" target="_blank" rel="noopener noreferrer"><span>04</span><strong>Activity Journal Lesson Plan</strong><small>Lesson planning ↗</small></a>
-                  <a class="right-project" href="./Social%20learning%20theory%20presentation%20EDST1100.pdf" target="_blank" rel="noopener noreferrer"><span>05</span><strong>Social Learning Theory</strong><small>Educational theory ↗</small></a>
-                  <a class="right-project" href="./mini%20lesson%20plan.pdf" target="_blank" rel="noopener noreferrer"><span>06</span><strong>Mini Lesson Plan</strong><small>Instructional design ↗</small></a>
+            <div class="page-flip-inner">
+              <div class="binder-page right-page page-front">
+                <div class="page-number">02 / THE PERSON</div>
+                <div class="person-layout">
+                  <div class="bio-note">
+                    <p class="eyebrow">A note to begin</p>
+                    <p>Hi! I'm Emi, a detail-oriented education professional with 3+ years of experience creating engaging, inclusive learning experiences. I'm skilled at identifying individual learning needs, adapting how I communicate and building strong relationships that help people grow. Passionate about bridging education and technology, I'm keen to apply these skills in Learning &amp; Development, Instructional Design, E-Learning, Corporate Training and Human Resources. Bilingual in English and Turkish, I bring cultural awareness, adaptability and a love of collaboration and continuous learning.</p>
+                  </div>
+                  <figure class="about-polaroid">
+                    <span class="clip clip-top" aria-hidden="true"></span>
+                    <img src="./IMG_0375.JPG" alt="Black and white portrait of Emine Bahadir">
+                  </figure>
                 </div>
-                <button class="page-turn-button" type="button" data-flip-back>← Flip Back to About</button>
-                <a class="page-turn-button projects-scroll-link" href="#projects">Explore all projects ↓</a>
+
+                <div class="info-block education-block">
+                  <h4>Education</h4>
+                  <p><strong>York University</strong><br>2023–2026<br>Bachelor of Arts (Honours), Educational Studies</p>
+                  <p><strong>Seneca Polytechnic</strong><br>2020–2022<br>Early Childhood Education Diploma</p>
+                </div>
+
+                <div class="info-block">
+                  <h4>Skill Repertoire</h4>
+                  <div class="tag-list">
+                    <span>Communication</span><span>Problem Solving</span><span>Digital Literacy</span>
+                    <span>Creative Thinking</span><span>Collaboration</span><span>Learning Design</span>
+                    <span>Adaptability</span><span>Organization</span><span>Digital Resource Development</span>
+                    <span>Relationship Building</span><span>Attention to Detail</span><span>Time Management</span>
+                    <span>Presentation Skills</span><span>Lesson Planning</span><span>Curriculum Development</span>
+                    <span>Classroom Management</span><span>Individualized Support</span><span>Holistic Teaching</span>
+                    <span>Reggio Emilia</span><span>Montessori</span>
+                  </div>
+                </div>
+
+                <div class="compact-details">
+                  <div class="info-block">
+                    <h4>Digital Tools</h4>
+                    <div class="tag-list">
+                      <span>Canva</span><span>Microsoft Word</span><span>Microsoft PowerPoint</span>
+                      <span>Microsoft Excel</span><span>Microsoft Outlook</span><span>Microsoft Teams</span>
+                      <span>Google Workspace</span><span>Zoom</span>
+                    </div>
+                  </div>
+                  <div class="info-block">
+                    <h4>Languages</h4>
+                    <p>English · Turkish</p>
+                  </div>
+                </div>
+
+                <div class="business-stamp">
+                  <span>PERSONAL ARCHIVE</span>
+                  <strong>EMINE BAHADIR</strong>
+                  <a href="mailto:emine.bahadir0@gmail.com">EMINE.BAHADIR0@GMAIL.COM</a>
+                </div>
+                <div class="lace-edge" aria-hidden="true"></div>
+                <div class="page-controls">
+                  <button class="page-turn-button mobile-page-control" type="button" data-mobile-background>← Back</button>
+                  <button class="page-turn-button" type="button" data-flip-forward>Turn Page →</button>
+                </div>
               </div>
-              <span class="back-page-mark">EMINE BAHADIR · PERSONAL ARCHIVE</span>
+
+              <div class="binder-page page-back">
+                <span class="page-number">03 / SELECTED WORK</span>
+                <div class="back-page-content">
+                  <p class="eyebrow">A growing collection</p>
+                  <h2>My <em>Projects</em></h2>
+                  <p class="projects-page-intro">Research, learning resources, presentations and creative explorations.</p>
+                  <div class="right-page-projects">
+                    <a class="right-project" href="./EDST%204300%20presentation.pdf" target="_blank" rel="noopener noreferrer"><span>01</span><strong>Children Should Not Fit Into Adult-sized Expectations</strong><small>Academic presentation ↗</small></a>
+                    <a class="right-project" href="./kaplanco-floorplan.pdf" target="_blank" rel="noopener noreferrer"><span>02</span><strong>Interactive 3D Floor Plan</strong><small>Digital design · View PDF ↗</small></a>
+                    <a class="right-project" href="./Community.pdf" target="_blank" rel="noopener noreferrer"><span>03</span><strong>Community and Difference</strong><small>Seminar presentation ↗</small></a>
+                    <a class="right-project" href="./Activity%20Journal%20Lesson%20Plan.pdf" target="_blank" rel="noopener noreferrer"><span>04</span><strong>Activity Journal Lesson Plan</strong><small>Lesson planning ↗</small></a>
+                    <a class="right-project" href="./Social%20learning%20theory%20presentation%20EDST1100.pdf" target="_blank" rel="noopener noreferrer"><span>05</span><strong>Social Learning Theory</strong><small>Educational theory ↗</small></a>
+                    <a class="right-project" href="./mini%20lesson%20plan.pdf" target="_blank" rel="noopener noreferrer"><span>06</span><strong>Mini Lesson Plan</strong><small>Instructional design ↗</small></a>
+                  </div>
+                  <div class="page-controls">
+                    <button class="page-turn-button" type="button" data-flip-back>← Flip Back to About</button>
+                    <button class="page-turn-button mobile-page-control" type="button" data-mobile-background>Back to First Page</button>
+                    <a class="page-turn-button projects-scroll-link" href="#projects">Explore all projects ↓</a>
+                  </div>
+                </div>
+                <span class="back-page-mark">EMINE BAHADIR · PERSONAL ARCHIVE</span>
+              </div>
             </div>
           </div>
         </div>
-        </div>
+
       </section>
 
 
@@ -266,22 +321,31 @@
 (() => {
   const spread = document.querySelector('.binder-spread');
   if (!spread) return;
-  let flipped = false;
+  const isMobile = () => window.matchMedia('(max-width: 800px)').matches;
   const setFlipped = (next, shouldScroll = false) => {
-    flipped = next;
-    spread.classList.toggle('is-flipped', flipped);
-    document.querySelectorAll('[data-flip-forward]').forEach(el => el.setAttribute('aria-expanded', String(flipped)));
-    if (shouldScroll && flipped) {
-      window.setTimeout(() => spread.scrollIntoView({behavior:'smooth', block:'start'}), 650);
-    } else if (shouldScroll && !flipped) {
-      document.getElementById('about')?.scrollIntoView({behavior:'smooth', block:'start'});
-    }
+    spread.classList.toggle('is-flipped', next);
+    if (shouldScroll) spread.scrollIntoView({behavior:'smooth', block:'start'});
+  };
+  const showMobilePerson = () => {
+    spread.classList.add('mobile-person');
+    setFlipped(false);
+    spread.scrollIntoView({behavior:'smooth', block:'start'});
+  };
+  const showMobileBackground = () => {
+    spread.classList.remove('mobile-person');
+    setFlipped(false);
+    spread.scrollIntoView({behavior:'smooth', block:'start'});
   };
   document.querySelectorAll('[data-flip-forward]').forEach(el => el.addEventListener('click', event => {
     event.preventDefault();
     setFlipped(true, true);
   }));
   document.querySelectorAll('[data-flip-back]').forEach(el => el.addEventListener('click', () => setFlipped(false, true)));
+  document.querySelectorAll('[data-mobile-person]').forEach(el => el.addEventListener('click', showMobilePerson));
+  document.querySelectorAll('[data-mobile-background]').forEach(el => el.addEventListener('click', showMobileBackground));
+  document.querySelectorAll('.nav-links [data-flip-forward]').forEach(el => el.addEventListener('click', () => {
+    if (isMobile()) showMobilePerson();
+  }));
 })();
 </script>
 </body>
