@@ -1,16 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="90" viewBox="0 0 64 90" fill="none">
   <defs>
-    <linearGradient id="rose-gold" x1="9" y1="4" x2="55" y2="82" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#F7D8C9"/>
-      <stop offset=".28" stop-color="#C98F78"/>
-      <stop offset=".58" stop-color="#E8B9A3"/>
-      <stop offset="1" stop-color="#A96E5D"/>
+    <linearGradient id="silver-wire" x1="9" y1="4" x2="55" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".18" stop-color="#BFC6CC"/>
+      <stop offset=".38" stop-color="#F7FAFC"/>
+      <stop offset=".62" stop-color="#929BA3"/>
+      <stop offset=".82" stop-color="#E8EDF0"/>
+      <stop offset="1" stop-color="#7D8790"/>
     </linearGradient>
     <filter id="soft-shadow" x="2" y="0" width="62" height="92" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
       <feGaussianBlur stdDeviation="1.35"/>
     </filter>
   </defs>
-  <path d="M24 82 C14.8 82 9.5 76.2 9.5 66.5 V22.5 C9.5 10.8 17.6 4.5 29.2 4.5 C40.8 4.5 49 10.8 49 22.5 V65.5 C49 74.1 44.2 79 36.4 79 C28.7 79 23.7 73.9 23.7 65.8 V25.4 C23.7 19.5 26.4 16.2 31.2 16.2 C36 16.2 38.8 19.5 38.8 25.4 V65.2" stroke="#805344" stroke-opacity=".24" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft-shadow)"/>
-  <path d="M24 82 C14.8 82 9.5 76.2 9.5 66.5 V22.5 C9.5 10.8 17.6 4.5 29.2 4.5 C40.8 4.5 49 10.8 49 22.5 V65.5 C49 74.1 44.2 79 36.4 79 C28.7 79 23.7 73.9 23.7 65.8 V25.4 C23.7 19.5 26.4 16.2 31.2 16.2 C36 16.2 38.8 19.5 38.8 25.4 V65.2" stroke="url(#rose-gold)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M11.8 22.5 C11.8 12.2 18.8 7 28.8 6.8" stroke="#FBE4D9" stroke-opacity=".82" stroke-width="1.05" stroke-linecap="round"/>
+  <path d="M24 82 C14.8 82 9.5 76.2 9.5 66.5 V22.5 C9.5 10.8 17.6 4.5 29.2 4.5 C40.8 4.5 49 10.8 49 22.5 V65.5 C49 74.1 44.2 79 36.4 79 C28.7 79 23.7 73.9 23.7 65.8 V25.4 C23.7 19.5 26.4 16.2 31.2 16.2 C36 16.2 38.8 19.5 38.8 25.4 V65.2" stroke="#4E5962" stroke-opacity=".28" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft-shadow)"/>
+  <path d="M24 82 C14.8 82 9.5 76.2 9.5 66.5 V22.5 C9.5 10.8 17.6 4.5 29.2 4.5 C40.8 4.5 49 10.8 49 22.5 V65.5 C49 74.1 44.2 79 36.4 79 C28.7 79 23.7 73.9 23.7 65.8 V25.4 C23.7 19.5 26.4 16.2 31.2 16.2 C36 16.2 38.8 19.5 38.8 25.4 V65.2" stroke="url(#silver-wire)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M11.8 22.5 C11.8 12.2 18.8 7 28.8 6.8" stroke="#FFFFFF" stroke-opacity=".94" stroke-width="1.05" stroke-linecap="round"/>
 </svg>
