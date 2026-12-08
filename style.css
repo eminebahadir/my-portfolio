@@ -400,3 +400,31 @@ a:hover, button:hover, [role="button"]:hover, .project-card:hover,
 }
 .connect-heading-cream { color:#F7F1E8; }
 .connect-heading-rose { color:#C9848F; }
+
+/* Mobile-only refinements requested: keep desktop presentation unchanged */
+.external-arrow {
+  display:inline-block;
+  width:.82em;
+  height:.82em;
+  margin-left:.12em;
+  vertical-align:-.04em;
+  color:currentColor;
+  flex:none;
+}
+@media (max-width:540px) {
+  .hero-note p:last-child {
+    max-width:300px;
+    margin-left:auto;
+    margin-right:auto;
+    text-wrap:balance;
+  }
+  .doily-hero {
+    display:none;
+  }
+  .section-heading h2,
+  .projects-showcase-heading h2 {
+    white-space:nowrap;
+    font-size:clamp(42px,11vw,56px);
+    line-height:1;
+  }
+}
