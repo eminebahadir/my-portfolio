@@ -1,11 +1,11 @@
 :root {
   --charcoal: #141414;
-  --paper: #F3EFE6;
-  --paper-light: #faf7f0;
-  --ink: #252521;
-  --muted: #77736b;
-  --tab: #d9cdb9;
-  --line: #d7d0c4;
+  --paper: #F7F1E8;
+  --paper-light: #fffaf5;
+  --ink: #2F2628;
+  --muted: #75666a;
+  --tab: #C9848F;
+  --line: #C9848F;
   --shadow: 0 22px 45px rgba(0,0,0,.28);
   --script: "Great Vibes", cursive;
   --sans: "Inter", Helvetica, sans-serif;
@@ -229,3 +229,36 @@ a { color: inherit; }
   .showcase-project-heading { min-height:0; }
   .projects-scroll-link { margin:12px 0 0; }
 }
+
+
+/* Rose and burgundy scrapbook palette */
+.folder, .binder-page, .project-card, .showcase-project { background-color:var(--paper); }
+.folder-tab { background:#C9848F; color:#2F2628; }
+.binder-spread { background:#C9848F; box-shadow:0 22px 45px #0008, 0 0 0 1px #6E1F33; }
+.binder-page { color:#2F2628; border-color:#C9848F; }
+.binder-page::before { opacity:.12; background-image:repeating-linear-gradient(0deg,transparent 0 4px,#C9848F 5px,transparent 6px 9px); }
+.page-number, .hero-kicker, .eyebrow, .card-index, .showcase-project-heading span { color:#6E1F33; }
+.script-heading, .hero-folder h1, .projects-header h1, .card-copy h2, .showcase-project-heading h3 { color:#6E1F33; }
+.hero-folder h1 span { color:#2F2628; }
+.info-block h4 { color:#6E1F33; border-color:#C9848F; }
+.info-block p, .page-lede, .timeline-item p, .bio-note p:last-child { color:#2F2628; }
+.info-block strong, .timeline-item strong { color:#6E1F33; }
+.timeline-dot { background:#C9848F; box-shadow:0 0 0 3px #F2D9DC; }
+.tag-list span { background:#F2D9DC; border:1px solid #C9848F; color:#2F2628; }
+.bio-note { background:#F2D9DC; border:1px solid #C9848F; }
+.bio-note .eyebrow { color:#6E1F33; }
+.business-stamp { border-color:#C9848F; color:#6E1F33; }
+.business-stamp strong, .business-stamp a { color:#6E1F33; }
+.fabric-swatches span { border-color:#F7F1E8; }
+.fabric-swatches span:nth-child(1) { background:repeating-linear-gradient(45deg,#C9848F 0 3px,#F2D9DC 3px 6px); }
+.fabric-swatches span:nth-child(2) { background:radial-gradient(#6E1F33 1px,transparent 1.5px),#F2D9DC; background-size:7px 7px; }
+.fabric-swatches span:nth-child(3) { background:repeating-linear-gradient(90deg,#C9848F 0 2px,#F2D9DC 2px 5px); }
+.clip { border-color:#C9848F; border-bottom-color:transparent; border-left-color:#F2D9DC; }
+.clip::after { border-color:#6E1F33; border-top:0; }
+.paper-button { background:#6E1F33; color:#F7F1E8; }
+.project-preview, .showcase-pdf { border-color:#C9848F; background:#F2D9DC; }
+.card-copy a, .showcase-open, .back-link { color:#6E1F33; border-color:#C9848F; }
+.project-card, .showcase-project { border:1px solid #C9848F; }
+.hero-note .eyebrow, .hero-contact span { color:#6E1F33; }
+.hero-note p:last-child, .hero-contact a, .header-description { color:#2F2628; }
+.site-footer { border-color:#6E1F33; }
