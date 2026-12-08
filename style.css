@@ -294,7 +294,7 @@ a:hover, button:hover, [role="button"]:hover, .project-card:hover,
   z-index:1;
   display:block;
   pointer-events:none;
-  background:url("./paperclip.svg?v=2") center / 100% 100% no-repeat;
+  background:url("./paperclip.svg?v=3") center / 100% 100% no-repeat;
   filter:drop-shadow(0 1px 1px rgba(80,45,35,.18));
 }
 .clip-back { clip-path:inset(0 0 49% 0); }
