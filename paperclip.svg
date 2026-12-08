@@ -1,31 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="90" viewBox="0 0 64 90" fill="none">
   <defs>
-    <linearGradient id="chrome-wire" x1="10" y1="5" x2="51" y2="84" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset=".16" stop-color="#AEB6BD"/>
-      <stop offset=".32" stop-color="#FDFEFF"/>
-      <stop offset=".49" stop-color="#7E8992"/>
-      <stop offset=".66" stop-color="#E9EEF2"/>
-      <stop offset=".82" stop-color="#A4ADB5"/>
-      <stop offset="1" stop-color="#F8FAFC"/>
+    <linearGradient id="chrome" x1="8" y1="0" x2="55" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#424A52"/>
+      <stop offset=".09" stop-color="#F8FCFF"/>
+      <stop offset=".2" stop-color="#87919A"/>
+      <stop offset=".31" stop-color="#FFFFFF"/>
+      <stop offset=".43" stop-color="#AAB3BB"/>
+      <stop offset=".55" stop-color="#525D67"/>
+      <stop offset=".68" stop-color="#F7FAFC"/>
+      <stop offset=".82" stop-color="#8D98A2"/>
+      <stop offset=".94" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#59636D"/>
     </linearGradient>
-    <filter id="wire-shadow" x="1" y="0" width="63" height="92" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-      <feGaussianBlur stdDeviation="1.15"/>
+    <linearGradient id="side" x1="8" y1="0" x2="49" y2="82" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#252D35"/>
+      <stop offset=".45" stop-color="#68737D"/>
+      <stop offset="1" stop-color="#303942"/>
+    </linearGradient>
+    <filter id="soft-shadow" x="0" y="0" width="64" height="90" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="1.7"/>
     </filter>
   </defs>
 
-  <!-- Soft contact shadow -->
-  <path d="M23 83 C14 83 9 77 9 67 V23 C9 11 17 5 29 5 C41 5 49 11 49 23 V65 C49 74 44 80 36 80 C28 80 23 74 23 65 V25 C23 19 26 15 32 15 C38 15 41 19 41 25 V65"
-        stroke="#27313A" stroke-opacity=".34" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#wire-shadow)"/>
+  <!-- soft cast shadow -->
+  <path d="M22.5 83.5C13.8 83.5 8 77.4 8 67V23C8 10.9 16.2 4 29 4s21 6.9 21 19v42.5C50 75.1 44.3 81 36 81s-14-5.9-14-14.5V25.8C22 19.1 25.3 14 32 14s10 5.1 10 11.8V65"
+    stroke="#000" stroke-opacity=".34" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft-shadow)"/>
 
-  <!-- One continuous rounded chrome wire: outer loop flowing into nested inner loop -->
-  <path d="M23 82 C14 82 9.5 76.2 9.5 66.5 V23 C9.5 11.5 17.4 5.5 29 5.5 C40.6 5.5 48.5 11.5 48.5 23 V65.5 C48.5 74.2 43.7 79 36 79 C28.3 79 23.5 73.9 23.5 65.5 V25.2 C23.5 19.3 26.4 15.8 32 15.8 C37.6 15.8 40.5 19.3 40.5 25.2 V65"
-        stroke="#4B555E" stroke-opacity=".92" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- deep metal edge -->
+  <path d="M22.5 82C13.8 82 8.8 76.1 8.8 66.8V23C8.8 11.4 16.7 5 29 5s20.2 6.4 20.2 18v42.5c0 9.1-5.1 14.7-13.2 14.7S22.8 74.5 22.8 65.5V25.8c0-6.8 3.1-10.8 9.2-10.8s9.2 4 9.2 10.8V65"
+    stroke="url(#side)" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <path d="M23 82 C14 82 9.5 76.2 9.5 66.5 V23 C9.5 11.5 17.4 5.5 29 5.5 C40.6 5.5 48.5 11.5 48.5 23 V65.5 C48.5 74.2 43.7 79 36 79 C28.3 79 23.5 73.9 23.5 65.5 V25.2 C23.5 19.3 26.4 15.8 32 15.8 C37.6 15.8 40.5 19.3 40.5 25.2 V65"
-        stroke="url(#chrome-wire)" stroke-width="3.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- polished chrome body -->
+  <path d="M22.5 82C13.8 82 8.8 76.1 8.8 66.8V23C8.8 11.4 16.7 5 29 5s20.2 6.4 20.2 18v42.5c0 9.1-5.1 14.7-13.2 14.7S22.8 74.5 22.8 65.5V25.8c0-6.8 3.1-10.8 9.2-10.8s9.2 4 9.2 10.8V65"
+    stroke="url(#chrome)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- Fine reflected light along the upper outer curve and inner loop -->
-  <path d="M11.5 23 C11.5 13 18.5 7.8 28.5 7.7 M25.5 25.2 C25.5 20.5 27.6 18.1 31.7 18"
-        stroke="#FFFFFF" stroke-opacity=".98" stroke-width="1.05" stroke-linecap="round"/>
+  <!-- crisp specular reflections that make the wire read as rounded metal -->
+  <path d="M10.8 23.5C10.8 13.1 17.8 7.2 28.7 7.2" stroke="#FFF" stroke-width="1.25" stroke-linecap="round" opacity=".98"/>
+  <path d="M12 24V65.5C12 73.4 15.1 77.7 21.2 79.2" stroke="#FFF" stroke-width=".85" stroke-linecap="round" opacity=".78"/>
+  <path d="M24.8 26V65.2C24.8 72.5 28.4 77.4 35.2 78.1" stroke="#FFF" stroke-width="1.05" stroke-linecap="round" opacity=".92"/>
+  <path d="M25.2 24.8C25.5 19.3 27.8 16.5 31.8 16" stroke="#FFF" stroke-width=".8" stroke-linecap="round" opacity=".9"/>
 </svg>
