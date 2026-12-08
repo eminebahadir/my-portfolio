@@ -378,3 +378,14 @@ a:hover, button:hover, [role="button"]:hover, .project-card:hover,
   .connect-socials { gap:20px; }
   .connect-icon-link { width:46px; height:46px; }
 }
+
+/* Requested heading and supporting-text colour adjustments */
+.section-heading h2 em,
+.projects-showcase-heading h2 em {
+  color:#C9848F;
+}
+.section-heading .eyebrow.light,
+.projects-showcase-heading .eyebrow.light,
+.projects-showcase-heading p {
+  color:#F2D9DC;
+}
